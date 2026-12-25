@@ -2,12 +2,12 @@ use base64::Engine as _;
 use base64::engine::general_purpose::{STANDARD, STANDARD_NO_PAD, URL_SAFE_NO_PAD};
 use zeroize::Zeroizing;
 
-const SHORTEST_SECRET: usize = 6;
-const HIDDEN: &[u8] = b"[hidden]";
+pub const SHORTEST_SECRET: usize = 6;
+pub const HIDDEN: &[u8] = b"[hidden]";
 
 pub struct Redactor {
-    needles: Vec<Zeroizing<Vec<u8>>>,
-    held: Vec<u8>,
+    pub needles: Vec<Zeroizing<Vec<u8>>>,
+    pub held: Vec<u8>,
 }
 
 impl Redactor {
@@ -39,18 +39,18 @@ impl Redactor {
         }
     }
 
-    fn match_at(&self, rest: &[u8]) -> Option<usize> {
+    pub fn match_at(&self, rest: &[u8]) -> Option<usize> {
         self.needles
             .iter()
             .find(|needle| rest.starts_with(needle))
             .map(|needle| needle.len())
     }
 
-    fn may_begin_a_secret(&self, rest: &[u8]) -> bool {
+    pub fn may_begin_a_secret(&self, rest: &[u8]) -> bool {
         self.needles.iter().any(|needle| needle.len() > rest.len() && needle.starts_with(rest))
     }
 
-    fn drain(&mut self, more_may_come: bool) -> Vec<u8> {
+    pub fn drain(&mut self, more_may_come: bool) -> Vec<u8> {
         if self.needles.is_empty() {
             return std::mem::take(&mut self.held);
         }

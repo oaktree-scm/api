@@ -25,7 +25,7 @@ pub struct ImageTag {
     pub moved_at_ns: i64,
 }
 
-pub fn main_image() -> String {
+fn main_image() -> String {
     DEFAULT_IMAGE.to_string()
 }
 

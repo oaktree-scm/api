@@ -34,10 +34,10 @@ pub struct AgentSpec {
     pub signing_key: Option<HybridPublicKey>,
 }
 
-pub fn implementer() -> ContributorRole {
+fn implementer() -> ContributorRole {
     ContributorRole::ImplementerAgent
 }
 
-pub fn one_more_level() -> u8 {
+fn one_more_level() -> u8 {
     1
 }

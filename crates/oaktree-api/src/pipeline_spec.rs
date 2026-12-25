@@ -42,7 +42,7 @@ pub struct Pipeline {
     pub jobs: BTreeMap<String, JobSpec>,
 }
 
-pub fn usual_triggers() -> BTreeSet<Trigger> {
+fn usual_triggers() -> BTreeSet<Trigger> {
     BTreeSet::from([Trigger::Review, Trigger::Land, Trigger::Queue])
 }
 
@@ -82,15 +82,15 @@ pub struct JobSpec {
     pub always_run: bool,
 }
 
-pub fn two_cpus() -> u16 {
+fn two_cpus() -> u16 {
     2
 }
 
-pub fn two_gigabytes() -> u32 {
+fn two_gigabytes() -> u32 {
     2048
 }
 
-pub fn half_an_hour() -> Ttl {
+fn half_an_hour() -> Ttl {
     Ttl::minutes(30)
 }
 

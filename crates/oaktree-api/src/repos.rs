@@ -147,7 +147,7 @@ impl Repo {
     }
 }
 
-pub fn main_branch() -> String {
+fn main_branch() -> String {
     "main".to_string()
 }
 

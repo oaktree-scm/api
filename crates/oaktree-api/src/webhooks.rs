@@ -64,7 +64,7 @@ public_operation! {
     => Checked
 }
 
-pub fn yes() -> bool {
+fn yes() -> bool {
     true
 }
 

@@ -236,7 +236,7 @@ pub struct Described {
 }
 
 impl Described {
-    pub fn signed_in<O: Operation>() -> Self {
+    fn signed_in<O: Operation>() -> Self {
         Self {
             spec: O::SPEC,
             permission: Some(<O::Action as Action>::NEEDS.to_string()),
@@ -245,7 +245,7 @@ impl Described {
         }
     }
 
-    pub fn anyone<O: PublicOperation>() -> Self {
+    fn anyone<O: PublicOperation>() -> Self {
         Self {
             spec: O::SPEC,
             permission: None,

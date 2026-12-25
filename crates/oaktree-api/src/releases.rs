@@ -205,7 +205,7 @@ operation! {
     repo ManageReleases => Asset
 }
 
-pub fn plain_bytes() -> String {
+fn plain_bytes() -> String {
     "application/octet-stream".to_string()
 }
 

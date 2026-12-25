@@ -294,7 +294,7 @@ operation! {
     PlatformScope AdminPlatform => IssuedCode, Secret
 }
 
-pub fn three_days() -> Ttl {
+fn three_days() -> Ttl {
     Ttl::days(3)
 }
 

@@ -73,7 +73,7 @@ operation! {
     org AdminOrg => ()
 }
 
-pub fn one_hour() -> Ttl {
+fn one_hour() -> Ttl {
     Ttl::hours(1)
 }
 

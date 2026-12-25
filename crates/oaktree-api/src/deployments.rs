@@ -48,7 +48,7 @@ pub struct Rules {
     pub allow_agents: bool,
 }
 
-pub fn everything_at_once() -> Vec<u8> {
+fn everything_at_once() -> Vec<u8> {
     vec![100]
 }
 

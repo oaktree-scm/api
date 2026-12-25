@@ -44,7 +44,7 @@ operation! {
     org AdminOrg => ()
 }
 
-pub fn one_hour() -> Ttl {
+fn one_hour() -> Ttl {
     LONGEST_TOKEN
 }
 

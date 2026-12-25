@@ -40,11 +40,11 @@ operation! {
     org AdminOrg => Connection, Secret
 }
 
-pub fn read_role() -> Role {
+fn read_role() -> Role {
     Role::Read
 }
 
-pub fn one_day() -> Ttl {
+fn one_day() -> Ttl {
     Ttl::hours(24)
 }
 

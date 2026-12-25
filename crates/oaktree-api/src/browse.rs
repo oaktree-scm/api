@@ -159,6 +159,6 @@ operation! {
     repo ReadRepo => Vec<CodeSearchHit>
 }
 
-pub fn default_branch() -> String {
+fn default_branch() -> String {
     "main".to_string()
 }

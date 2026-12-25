@@ -58,6 +58,10 @@ impl PackReader {
         std::mem::take(&mut self.held_already)
     }
 
+    pub fn waiting(&self) -> usize {
+        self.held.len()
+    }
+
     pub fn push(&mut self, bytes: &[u8]) -> Result<Vec<RawCasWireFrame>, ProtocolError> {
         self.held.extend_from_slice(bytes);
         let mut found = Vec::new();

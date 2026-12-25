@@ -210,7 +210,7 @@ operation! {
     TokenScope UseToken => IssuedToken, Secret
 }
 
-pub fn session() -> Ttl {
+fn session() -> Ttl {
     SESSION
 }
 

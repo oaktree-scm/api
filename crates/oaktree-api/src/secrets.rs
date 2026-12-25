@@ -126,14 +126,14 @@ operation! {
     repo WriteRepo => CallResult, ByItself
 }
 
-pub fn get() -> String {
+fn get() -> String {
     "GET".to_string()
 }
 
-pub fn authorization() -> String {
+fn authorization() -> String {
     "authorization".to_string()
 }
 
-pub fn bearer() -> String {
+fn bearer() -> String {
     "Bearer ".to_string()
 }

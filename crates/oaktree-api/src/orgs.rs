@@ -298,7 +298,7 @@ operation! {
     AccountScope ManageAccount => Option<Member>
 }
 
-pub fn yes() -> bool {
+fn yes() -> bool {
     true
 }
 

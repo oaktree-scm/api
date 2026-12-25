@@ -12,5 +12,4 @@ oaktree-core = { path = "../oaktree-core" }
 oaktree-crypto = { path = "../oaktree-crypto" }
 oaktree-storage = { path = "../oaktree-storage" }
 serde = { workspace = true }
-serde_json = { workspace = true }
 thiserror = { workspace = true }

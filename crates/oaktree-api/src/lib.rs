@@ -32,6 +32,7 @@ pub mod orgs;
 pub mod permissions;
 pub mod pipeline_spec;
 pub mod pipelines;
+pub mod proof;
 pub mod proposals;
 pub mod provenance;
 pub mod redact;

@@ -1,9 +1,11 @@
+use crate::ApiError;
 use crate::accounts::KeyProof;
 use crate::clock::Ttl;
 use crate::operation::Page;
 use crate::permissions::Permissions;
 use crate::tokens::IssuedToken;
 use oaktree_core::RepoPath;
+use oaktree_crypto::HybridKeypair;
 use oaktree_crypto::HybridPublicKey;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -132,4 +134,14 @@ impl Installation {
             .as_ref()
             .is_none_or(|ids| ids.iter().any(|id| id == repo_id))
     }
+}
+
+pub const APP_DOMAIN: &[u8] = b"oaktree.app.installation.v2";
+
+pub fn prove_installation(
+    app_key: &HybridKeypair,
+    installation_id: &str,
+    now_ns: i64,
+) -> Result<KeyProof, ApiError> {
+    KeyProof::sign(APP_DOMAIN, installation_id, app_key, now_ns)
 }

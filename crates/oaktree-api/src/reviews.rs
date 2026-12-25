@@ -250,7 +250,7 @@ operation! {
     repo Review => ReviewComment
 }
 
-pub fn yes() -> bool {
+fn yes() -> bool {
     true
 }
 

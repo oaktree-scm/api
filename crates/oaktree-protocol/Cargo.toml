@@ -8,8 +8,11 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
-oaktree-core = { path = "../oaktree-core" }
-oaktree-crypto = { path = "../oaktree-crypto" }
-oaktree-storage = { path = "../oaktree-storage" }
+oaktree-core = { workspace = true }
+oaktree-crypto = { workspace = true }
+oaktree-storage = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
+
+[build-dependencies]
+oaktree-guard = { workspace = true }

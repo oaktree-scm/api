@@ -876,7 +876,7 @@ dependencies = [
 
 [[package]]
 name = "oaktree-api"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "base64",
  "globset",
@@ -894,8 +894,8 @@ dependencies = [
 
 [[package]]
 name = "oaktree-core"
-version = "0.1.1"
-source = "git+https://github.com/oaktree-scm/core?tag=v0.1.1#6026df21e054b69f955143eacb8ffa8e9a810810"
+version = "0.2.0"
+source = "git+https://github.com/oaktree-scm/core?tag=v0.2.0#3abdae9f3d9685b73bef365897d1efd3037dee3f"
 dependencies = [
  "oaktree-crypto",
  "oaktree-guard",
@@ -908,8 +908,8 @@ dependencies = [
 
 [[package]]
 name = "oaktree-crypto"
-version = "0.1.1"
-source = "git+https://github.com/oaktree-scm/core?tag=v0.1.1#6026df21e054b69f955143eacb8ffa8e9a810810"
+version = "0.2.0"
+source = "git+https://github.com/oaktree-scm/core?tag=v0.2.0#3abdae9f3d9685b73bef365897d1efd3037dee3f"
 dependencies = [
  "aws-lc-rs",
  "base64",
@@ -937,12 +937,12 @@ dependencies = [
 
 [[package]]
 name = "oaktree-guard"
-version = "0.1.1"
-source = "git+https://github.com/oaktree-scm/guard?tag=v0.1.1#62a013fdaccd46f1e86f7c46938a633e96239b17"
+version = "0.2.0"
+source = "git+https://github.com/oaktree-scm/guard?tag=v0.2.0#4b2a74c2380f4f1bcce5cddfc680b21689086155"
 
 [[package]]
 name = "oaktree-protocol"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "oaktree-core",
  "oaktree-crypto",

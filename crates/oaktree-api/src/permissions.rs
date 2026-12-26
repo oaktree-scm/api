@@ -28,6 +28,7 @@ permissions! {
     REVIEW = "review.write",
     APPROVE = "review.approve",
     ISSUES = "issue.write",
+    TRIAGE = "issue.triage",
     PIPELINES = "pipeline.run",
     RUNNER = "runner.work",
     SECRETS = "secret.manage",

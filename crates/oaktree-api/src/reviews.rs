@@ -5,9 +5,8 @@ use crate::identity::{AgentPassport, Subject};
 use crate::landing::LandReport;
 use crate::merge_queue::QueueEntry;
 use crate::operation::Page;
-use oaktree_core::RepoPath;
+use oaktree_core::{LandedChangeset, RepoPath};
 use oaktree_crypto::{HybridSignature, ObjectId};
-use oaktree_merge::LandedChangeset;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -95,6 +94,8 @@ pub struct Verdict {
     pub reviewer: String,
     pub subject: Subject,
     pub agent: Option<AgentPassport>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub via_installation: Option<String>,
     pub is_person: bool,
     pub kind: VerdictKind,
     pub head: ObjectId,

@@ -1,7 +1,6 @@
 use crate::operation::Page;
-use oaktree_core::{Changeset, DiffHunk, FileMode, RepoPath};
+use oaktree_core::{BlameArtifact, Changeset, CodeSearchHit, Copied, DiffHunk, FileMode, RepoPath};
 use oaktree_crypto::ObjectId;
-use oaktree_derive::{BlameArtifact, CodeSearchHit, Copied};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

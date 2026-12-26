@@ -25,10 +25,7 @@ unimplemented = "deny"
 [workspace.dependencies]
 oaktree-core = { git = "https://github.com/oaktree-scm/core", tag = "v0.1.1" }
 oaktree-crypto = { git = "https://github.com/oaktree-scm/core", tag = "v0.1.1" }
-oaktree-derive = { git = "https://github.com/oaktree-scm/engine", tag = "v0.1.2" }
 oaktree-guard = { git = "https://github.com/oaktree-scm/guard", tag = "v0.1.1" }
-oaktree-merge = { git = "https://github.com/oaktree-scm/engine", tag = "v0.1.2" }
-oaktree-storage = { git = "https://github.com/oaktree-scm/storage", tag = "v0.1.2" }
 base64 = "0.23.1"
 globset = "0.4.22"
 hex = "0.4.3"

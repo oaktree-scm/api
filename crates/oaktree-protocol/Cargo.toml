@@ -10,7 +10,6 @@ workspace = true
 [dependencies]
 oaktree-core = { workspace = true }
 oaktree-crypto = { workspace = true }
-oaktree-storage = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
 

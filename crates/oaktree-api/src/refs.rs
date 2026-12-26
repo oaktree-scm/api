@@ -58,5 +58,5 @@ operation! {
         #[serde(default)]
         limit: Option<u32>,
     }
-    repo ReadRepo => Vec<oaktree_storage::RefOpLogEntry>
+    repo ReadRepo => Vec<oaktree_core::RefOpLogEntry>
 }

@@ -1,6 +1,6 @@
 use crate::ProtocolError;
+use oaktree_core::{ObjectKind, RawCasWireFrame};
 use oaktree_crypto::ObjectId;
-use oaktree_storage::{ObjectKind, RawCasWireFrame};
 
 const MAGIC: &[u8; 4] = b"OAK2";
 const HEADER: usize = 42;
@@ -112,8 +112,10 @@ impl PackReader {
             }
             found.push(RawCasWireFrame {
                 id: ObjectId::from_bytes(id),
-                kind: ObjectKind::from_tag(header[0])
-                    .map_err(|e| ProtocolError::Damaged(e.to_string()))?,
+                kind: ObjectKind::from_tag(header[0]).ok_or_else(|| {
+                    let tag = header[0];
+                    ProtocolError::Damaged(format!("corrupt storage frame: invalid object kind tag: {tag}"))
+                })?,
                 raw_len: number(2),
                 compressed: header[1] == 1,
                 payload: payload.to_vec(),
@@ -183,6 +185,36 @@ mod tests {
         extra.push(1);
         assert!(PackReader::default().push(&extra).is_err());
         assert!(PackReader::default().push(b"nope").is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn a_pack_keeps_its_format() -> Result<(), ProtocolError> {
+        let kinds = [
+            ObjectKind::Chunk,
+            ObjectKind::BlobDescriptor,
+            ObjectKind::Changeset,
+            ObjectKind::TreeNode,
+            ObjectKind::Derived,
+        ];
+        let mut pack = begin_pack();
+        for kind in kinds {
+            write_frame(&mut pack, &RawCasWireFrame::plain(kind, vec![1, 2, 3]))?;
+        }
+        let squeezed = RawCasWireFrame { raw_len: 300, compressed: true, ..frame(b"abc") };
+        write_frame(&mut pack, &squeezed)?;
+        write_held(&mut pack, &frame(b"held").id);
+        end_pack(&mut pack, 7);
+        assert_eq!(
+            oaktree_crypto::sha256_hex(&pack),
+            "44a9763a7499a0dbaca8dee27dee2e3b315a5fefdc02ea68d18743c396b08a0f"
+        );
+        let mut unknown = begin_pack();
+        write_frame(&mut unknown, &frame(b"one"))?;
+        unknown[4] = 9;
+        let refused = PackReader::default().push(&unknown).map_err(|e| e.to_string());
+        let known = "a pack is damaged: corrupt storage frame: invalid object kind tag: 9";
+        assert_eq!(refused, Err(known.to_string()));
         Ok(())
     }
 }

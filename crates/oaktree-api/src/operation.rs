@@ -1,7 +1,7 @@
 use crate::ApiError;
 use crate::permissions::Action;
 use crate::scope::Scope;
-use oaktree_storage::LARGEST_PAGE;
+use oaktree_core::LARGEST_PAGE;
 use schemars::{JsonSchema, Schema, SchemaGenerator};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde::de::{DeserializeOwned, Error};

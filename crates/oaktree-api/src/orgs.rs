@@ -43,6 +43,7 @@ impl Role {
             .union(Permissions::READ_ARTIFACTS);
         const TRIAGE: Permissions = READ
             .union(Permissions::ISSUES)
+            .union(Permissions::TRIAGE)
             .union(Permissions::UPLOAD)
             .union(Permissions::REVIEW);
         const WRITE: Permissions = TRIAGE

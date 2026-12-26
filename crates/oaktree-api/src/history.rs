@@ -1,7 +1,5 @@
-use oaktree_core::RepoPath;
+use oaktree_core::{LandedChangeset, Position, RepoPath};
 use oaktree_crypto::ObjectId;
-use oaktree_merge::LandedChangeset;
-use oaktree_storage::Position;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -1,7 +1,6 @@
 use crate::landing::LandReport;
-use oaktree_core::RepoPath;
+use oaktree_core::{PathConflict, RepoPath};
 use oaktree_crypto::ObjectId;
-use oaktree_merge::PathConflict;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
